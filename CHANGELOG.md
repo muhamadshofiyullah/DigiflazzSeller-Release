@@ -1,5 +1,22 @@
 # Catatan Pembaruan (Changelog Publik) — DigiSeller
 
+## [v2.1.2] — 30 Desember 2026
+
+Pembaruan ini mengoptimalkan pemakaian memori (RAM) versi Desktop secara drastis — **turun dari ~200 MB menjadi hanya ~20–35 MB** — serta tidak lagi membutuhkan install `libwebkit2gtk` di Ubuntu Desktop. Seluruh Dashboard Web tetap 100% bisa dibuka dari browser seperti biasa, dan saldo serta alur transaksi tidak berubah.
+
+### Apa yang Berubah? (Dulu vs Sekarang)
+
+- **Jendela Desktop Jauh Lebih Ringan (~20–35 MB RAM) & Tanpa WebKit di Ubuntu**:
+  - **Dulu**: Jendela desktop membuka mesin browser internal (WebView2 / WebKitGTK) sehingga memakan RAM hampir 200 MB, dan di Ubuntu Desktop pengguna harus meng-install paket `libwebkit2gtk-4.1-0` terlebih dahulu.
+  - **Sekarang**: Jendela desktop dibangun menggunakan tampilan native yang sangat ringan (~20–35 MB RAM) dan langsung jalan di Windows maupun Ubuntu Desktop tanpa perlu install WebKit lagi. Untuk halaman manajemen lengkap (Regex, Test Transaksi, IP Whitelist, Inbox/Outbox), cukup klik tombol **Buka Dashboard di Browser** di pojok kanan atas.
+
+- **Live Console Log & Form Settings Langsung di Jendela Desktop**:
+  - **Sekarang**: Begitu aplikasi dibuka, jendela desktop langsung menampilkan **Console Log Real-Time** untuk seluruh **Request IN/OUT** dan **Response IN/OUT** (lengkap dengan filter cepat, pencarian, tombol Pause, Copy All, Clear, dan klik baris untuk melihat isi pesan lengkap), serta tab **Settings** untuk mengatur koneksi supplier (**TigaPutri** / **Atrilinks**), Digiflazz, dan port langsung dari jendela desktop.
+
+*Tidak ada perubahan konfigurasi manual yang diperlukan — cukup ganti file aplikasi lalu jalankan kembali.*
+
+---
+
 ## [v2.1.1] — 30 Desember 2026
 
 Pembaruan ini menambahkan **Transaction Tester** untuk menguji transaksi langsung ke SW Supplier dari dashboard serta **Live Stream Log** untuk memantau lalu lintas pesan masuk/keluar secara real-time. Saldo & cara kerja transaksi produksi tetap aman seperti biasa.
