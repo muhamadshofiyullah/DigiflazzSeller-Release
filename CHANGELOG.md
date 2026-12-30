@@ -1,5 +1,27 @@
 # Catatan Pembaruan (Changelog Publik) — DigiSeller
 
+## [v2.1.0] — 30 Desember 2026
+
+Pembaruan ini menambah dukungan koneksi ke supplier **Atrilinks** serta memindahkan seluruh pengaturan koneksi ke halaman **Settings** di dalam aplikasi — **tidak perlu lagi mengedit file `config.json` secara manual**. Saldo & pengaman anti-transaksi ganda tetap bekerja seperti biasa.
+
+### Apa yang Berubah? (Dulu vs Sekarang)
+
+- **Dukungan Format Supplier Atrilinks (`/h2h/trx/json`)**:
+  - **Dulu**: DigiSeller hanya mendukung pengiriman transaksi ke server biller berformat **TigaPutri**.
+  - **Sekarang**: Anda dapat memilih format koneksi supplier antara **TigaPutri (bawaan)** atau **Atrilinks (`/h2h/trx/json`)** langsung dari menu **Settings**. Untuk Atrilinks, jenis transaksi Inquiry & Payment (`jenistrx`) dapat diatur sesuai kebutuhan, kode bayar (`kodebayar`) dari hasil cek tagihan otomatis tersimpan dan ikut dikirim saat pembayaran, dan bila Atrilinks membalas `pending`, DigiSeller langsung mengembalikan status `menunggu (RC 05)` ke Digiflazz lalu meneruskan hasil akhir saat callback masuk.
+
+- **Semua Pengaturan Disimpan di Database & Bisa Diubah dari Dashboard**:
+  - **Dulu**: Mengubah alamat biller, PIN, password, prefix produk, atau API Key Digiflazz mengharuskan admin membuka file `config.json` secara manual lalu me-restart aplikasi.
+  - **Sekarang**: File `config.json` tidak lagi digunakan. Seluruh pengaturan tersimpan rapi di dalam database internal (`digiseller.db`) dan dapat diubah lewat menu **Settings** di dashboard. Perubahan koneksi supplier, biaya admin/fee, dan kredensial Digiflazz **langsung aktif seketika tanpa perlu restart aplikasi** *(hanya perubahan nomor Port dan Log Level yang memerlukan restart)*.
+
+### Langkah yang Perlu Dilakukan pada Server yang Sedang Berjalan (Production)
+
+1. Jika sebelumnya Anda sudah memiliki file `config.json` di samping file program, **Anda tidak perlu mengetik ulang pengaturan** — saat v2.1.0 dijalankan pertama kali, seluruh isi `config.json` lama akan otomatis disalin sekali ke dalam database `digiseller.db`.
+2. Setelah masuk ke dashboard (`http://127.0.0.1:2156`), buka menu **Settings** untuk memastikan pengaturan koneksi supplier (**TigaPutri** atau **Atrilinks**) sudah sesuai, lalu klik **Simpan Pengaturan**.
+3. Jika Anda menggunakan **Atrilinks**, isi kolom **URL Callback Biller (`urlcallback`)** dengan alamat publik endpoint `/api/callback` Anda (misal `https://domain-anda.com:2155/api/callback`) dan pastikan IP server Atrilinks sudah didaftarkan di menu **IP Whitelist → External API**.
+
+---
+
 ## [v2.0.0] — 30 Desember 2026
 
 Pembaruan besar DigiSeller kini hadir jauh lebih ringan, lebih aman, dan lebih praktis dijalankan di server maupun komputer operasional Anda. **Saldo & cara transaksi tidak berubah** — seluruh pengaman anti-transaksi ganda (cek `ref_id` / `tr_id`) tetap aktif penuh sehingga transaksi Anda aman dari potong saldo dobel.

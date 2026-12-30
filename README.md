@@ -49,34 +49,18 @@ Kini hadir dalam **1 file aplikasi siap pakai** — sangat ringan (sekitar 6 MB,
 
 ---
 
-## Pengaturan File `config.json`
+## Pengaturan Koneksi (Menu Settings — Tanpa `config.json`)
 
-File `config.json` otomatis muncul di samping file program utama saat pertama kali dijalankan. Buka dengan Notepad / editor teks lalu sesuaikan data akun Anda:
+Mulai versi **v2.1.0**, Anda **tidak perlu lagi mengedit file `config.json`**. Seluruh pengaturan tersimpan otomatis di dalam database internal `digiseller.db` dan dapat diatur langsung dari dashboard:
 
-```json
-{
-  "port": 2155,
-  "adminHost": "127.0.0.1",
-  "adminPort": 2156,
-  "dbPath": "./digiseller.db",
-  "username": "username_digiflazz_anda",
-  "apiKey": "apikey_digiflazz_anda",
-  "baseURL": "http://alamat-biller-anda/transaksijson",
-  "kodereseller": "RS00001",
-  "pin": "pin_biller",
-  "password": "password_biller",
-  "prefixInquiry": "INQ",
-  "prefixPayment": "PAY",
-  "admin": 500,
-  "fee": 200,
-  "billerTimeout": 15000,
-  "digiflazzBaseURL": "https://api.digiflazz.com",
-  "digiCallbackUrl": "",
-  "logLevel": "warn"
-}
-```
+1. Buka aplikasi DigiSeller (atau buka `http://127.0.0.1:2156` di browser).
+2. Masuk ke menu **Settings**.
+3. Pilih format koneksi supplier Anda:
+   - **TigaPutri (Default)**: isi Base URL, Kode Reseller, PIN, Password, dan Prefix Inquiry/Payment.
+   - **Atrilinks (`/h2h/trx/json`)**: isi Base URL Atrilinks, User ID, PIN, Password, pilih Jenis Trx Inquiry (bawaan `3 - Cek PPOB`) & Jenis Trx Payment (bawaan `4 - Bayar Tagihan`), serta isi **URL Callback Biller (`urlcallback`)**.
+4. Isi kredensial Digiflazz (`Username`, `API Key`, `Admin`, `Fee`), lalu klik **Simpan Pengaturan**. Perubahan langsung aktif tanpa restart *(kecuali jika Anda mengubah nomor Port atau Log Level)*.
 
-Setelah mengubah `config.json`, **tutup lalu buka kembali aplikasi** agar pengaturan baru aktif.
+*(Jika Anda beralih dari versi lama yang masih memiliki file `config.json`, sistem otomatis menyalin pengaturan lama Anda ke database saat pertama kali dijalankan.)*
 
 ---
 
