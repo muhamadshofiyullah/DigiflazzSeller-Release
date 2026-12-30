@@ -1,5 +1,22 @@
 # Catatan Pembaruan (Changelog Publik) — DigiSeller
 
+## [v2.1.3] — 30 Desember 2026
+
+Pembaruan ini mengubah jendela desktop menjadi **Native 2D murni** (tanpa WebView dan tanpa driver OpenGL/GPU), sehingga pemakaian RAM turun sangat drastis ke kisaran **~15–35 MB** baik di **Windows** maupun **Ubuntu Desktop**, lengkap dengan **icon khusus DigiSeller** dan ukuran jendela yang lebih ringkas.
+
+### Apa yang Berubah? (Dulu vs Sekarang)
+
+- **RAM Super Hemat (~15–35 MB) di Windows & Ubuntu Desktop**:
+  - **Dulu**: Tampilan desktop masih memuat mesin grafis OpenGL/Mesa yang memakan ~80–125 MB RAM.
+  - **Sekarang**: Tampilan desktop digambar secara Native 2D murni (Win32 GDI di Windows, X11 2D di Ubuntu) sehingga sangat ringan dan responsif — seluruh fitur **Console Log Live (Request/Response IN & OUT)**, **Form Settings**, serta tombol **Buka Dashboard** tetap tersedia penuh, dan Dashboard Web tetap 100% bisa diakses dari browser.
+
+- **Icon Resmi DigiSeller & Ukuran Jendela Lebih Ringkas**:
+  - **Sekarang**: File `.exe`, jendela desktop, taskbar, dan tab browser sudah menampilkan icon khusus **DigiSeller (DS)** bernuansa biru & oranye, dengan ukuran awal jendela yang lebih ringkas (`780×480`).
+
+*Tidak ada perubahan konfigurasi manual yang diperlukan — cukup ganti file aplikasi lalu jalankan kembali.*
+
+---
+
 ## [v2.1.2] — 30 Desember 2026
 
 Pembaruan ini mengoptimalkan pemakaian memori (RAM) versi Desktop secara drastis — **turun dari ~200 MB menjadi hanya ~20–35 MB** — serta tidak lagi membutuhkan install `libwebkit2gtk` di Ubuntu Desktop. Seluruh Dashboard Web tetap 100% bisa dibuka dari browser seperti biasa, dan saldo serta alur transaksi tidak berubah.
