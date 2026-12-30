@@ -1,5 +1,19 @@
 # Catatan Pembaruan (Changelog Publik) — DigiSeller
 
+## [v2.1.1] — 30 Desember 2026
+
+Pembaruan ini menambahkan **Transaction Tester** untuk menguji transaksi langsung ke SW Supplier dari dashboard serta **Live Stream Log** untuk memantau lalu lintas pesan masuk/keluar secara real-time. Saldo & cara kerja transaksi produksi tetap aman seperti biasa.
+
+### Apa yang Berubah? (Dulu vs Sekarang)
+
+- **Transaction Tester & Pantau Live Log (Real-Time)**:
+  - **Dulu**: Untuk mengetes apakah koneksi ke SW Supplier sudah jalan dan balasan terbaca benar, admin harus menunggu transaksi sungguhan dari Digiflazz lalu me-refresh halaman log secara manual.
+  - **Sekarang**: Tersedia menu **Transaction Test** untuk menyimulasikan transaksi penuh seperti dari Digiflazz (`inq-pasca`, `pay-pasca`, `checkstatus`) langsung ke SW Supplier aktif, lengkap dengan panel **Live Stream** (tersedia di Transaction Test maupun tab **Live Stream** di menu **Inbox / Outbox**) yang menampilkan lalu lintas **Request IN/OUT** dan **Response IN/OUT** seketika secara real-time tanpa perlu refresh. *(Terdapat dialog konfirmasi khusus sebelum mengirim `pay-pasca` agar aman dari ketidaksengajaan potong saldo.)*
+
+*Tidak ada perubahan konfigurasi manual yang diperlukan pada server yang sudah menjalankan v2.1.0 — cukup ganti file aplikasi lalu jalankan kembali.*
+
+---
+
 ## [v2.1.0] — 30 Desember 2026
 
 Pembaruan ini menambah dukungan koneksi ke supplier **Atrilinks** serta memindahkan seluruh pengaturan koneksi ke halaman **Settings** di dalam aplikasi — **tidak perlu lagi mengedit file `config.json` secara manual**. Saldo & pengaman anti-transaksi ganda tetap bekerja seperti biasa.
